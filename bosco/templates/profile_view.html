@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}{{ member.display_name }} &middot; Bosco 2004{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    {% if member.removed %}
+    <div class="alert alert-danger">
+      <strong><i class="bi bi-x-octagon"></i> This member has been removed from the platform.</strong>
+      <div class="mt-1"><em>Reason:</em> {{ member.removal_reason }}</div>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center mb-4">
+          {% if member.photo_filename %}
+          <img src="{{ url_for('static', filename='uploads/' ~ member.photo_filename) }}" class="avatar-lg me-4" alt="{{ member.display_name }}">
+          {% else %}
+          <span class="avatar-lg me-4">{{ member.initials }}</span>
+          {% endif %}
+          <div>
+            <h3 class="mb-1">{{ member.display_name }}</h3>
+            {% if member.username %}<div class="text-muted small">{{ member.full_name }}</div>{% endif %}
+            {% if member.profession %}<div class="text-bosco fw-semibold">{{ member.profession }}
+              {% if member.company %}<span class="text-muted fw-normal">at {{ member.company }}</span>{% endif %}</div>{% endif %}
+            {% if member.location %}<div class="text-muted small"><i class="bi bi-geo-alt"></i> {{ member.location }}</div>{% endif %}
+            {% if member.is_admin %}<span class="badge bg-warning text-dark mt-1">Executive / Admin</span>{% endif %}
+          </div>
+          {% if member.id == current_user.id %}
+          <a href="{{ url_for('profiles.edit') }}" class="btn btn-outline-primary btn-sm ms-auto">Edit my details</a>
+          {% endif %}
+        </div>
+
+        {% if member.bio %}<p>{{ member.bio }}</p>{% endif %}
+
+        <hr>
+        <div class="row small text-muted">
+          {% if '@phone.bosco2004.local' not in member.email %}
+          <div class="col-md-6"><i class="bi bi-envelope"></i> {{ member.email }}</div>{% endif %}
+          {% if member.phone %}<div class="col-md-6"><i class="bi bi-telephone"></i> {{ member.phone }}</div>{% endif %}
+        </div>
+
+        {% if member.socials %}
+        <hr>
+        <div class="social-links">
+          {% for s in member.socials %}
+          <a href="{{ s.href }}" target="_blank" rel="noopener" class="social-link" title="{{ s.label }}">
+            <i class="bi bi-{{ s.icon }}"></i>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Status feed: what they're doing / words of inspiration -->
+    <div class="card mt-4" id="feed">
+      <div class="card-header"><i class="bi bi-pencil-square text-bosco me-1"></i>
+        {% if member.id == current_user.id %}What are you up to?{% else %}{{ member.display_name }}'s feed{% endif %}
+      </div>
+      <div class="card-body">
+        {% if member.id == current_user.id and not member.removed %}
+        <form method="post" action="{{ url_for('profiles.add_post') }}" class="mb-4">
+          <textarea name="body" class="form-control mb-2" rows="2" maxlength="1000"
+                    placeholder="Share what you're doing or a word of inspiration..."></textarea>
+          <button class="btn btn-primary btn-sm">Post</button>
+          <span class="small text-muted ms-2">Be respectful — offensive posts are rejected.</span>
+        </form>
+        {% endif %}
+
+        {% for post in member.posts %}
+        <div class="wall-post">
+          <div class="d-flex justify-content-between">
+            <div class="meta">{{ post.created_at.strftime('%d %b %Y, %H:%M') }}</div>
+            {% if post.member_id == current_user.id or current_user.is_admin %}
+            <form method="post" action="{{ url_for('profiles.delete_post', post_id=post.id) }}">
+              <button class="btn btn-link btn-sm text-danger p-0" title="Delete"><i class="bi bi-trash"></i></button>
+            </form>
+            {% endif %}
+          </div>
+          <div class="mt-1">{{ post.body }}</div>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No posts yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Admin removal controls -->
+    {% if current_user.is_admin and member.id != current_user.id and not member.removed %}
+    <div class="card mt-4 border-danger">
+      <div class="card-header text-danger"><i class="bi bi-people"></i> Admin: remove member (vote)</div>
+      <div class="card-body">
+        {% if proposal %}
+          <p class="mb-1"><strong>Removal proposed</strong> by {{ proposal.proposer.display_name }}.</p>
+          <p class="mb-1"><em>Reason:</em> {{ proposal.reason }}</p>
+          <p class="mb-3">Votes: <strong>{{ proposal.vote_count }}/{{ required_votes }}</strong> admins.</p>
+          <div class="d-flex gap-2">
+            {% if not already_voted %}
+            <form method="post" action="{{ url_for('admin.vote_removal', proposal_id=proposal.id) }}">
+              <button class="btn btn-danger btn-sm">Add my vote to remove</button>
+            </form>
+            {% else %}
+            <span class="badge bg-secondary align-self-center">You have voted</span>
+            {% endif %}
+            <form method="post" action="{{ url_for('admin.cancel_removal', proposal_id=proposal.id) }}">
+              <button class="btn btn-outline-secondary btn-sm">Cancel proposal</button>
+            </form>
+          </div>
+        {% else %}
+          <p class="small text-muted">A simple majority of admins ({{ required_votes }} vote(s)) is required to remove a member. Your proposal counts as the first vote.</p>
+          <form method="post" action="{{ url_for('admin.propose_removal', member_id=member.id) }}">
+            <textarea name="reason" class="form-control mb-2" rows="2" required
+                      placeholder="Reason for removal (shown on the members page)"></textarea>
+            <button class="btn btn-danger btn-sm">Propose removal</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

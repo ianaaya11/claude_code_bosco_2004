@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}New activity &middot; Bosco 2004{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-body p-4">
+        <h4 class="mb-3 text-bosco">Create an activity</h4>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input name="title" class="form-control" placeholder="e.g. Class of 2004 End-of-Year Get-together" required>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Type</label>
+              <select name="event_type" class="form-select">
+                {% for t in event_types %}<option value="{{ t }}">{{ t|capitalize }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Date</label>
+              <input name="event_date" type="date" class="form-control">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Location</label>
+              <input name="location" class="form-control">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="4"></textarea>
+          </div>
+          <button class="btn btn-primary">Create activity</button>
+          <a href="{{ url_for('activities.index') }}" class="btn btn-link">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

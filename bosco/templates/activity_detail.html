@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} &middot; Bosco 2004{% endblock %}
+{% block content %}
+<div class="card mb-4">
+  <div class="card-body">
+    <span class="badge bg-secondary badge-status">{{ event.event_type }}</span>
+    {% if event.is_upcoming %}<span class="badge bg-success badge-status">Upcoming</span>{% endif %}
+    <h3 class="mt-2">{{ event.title }}</h3>
+    <div class="text-muted mb-2">
+      {% if event.event_date %}<i class="bi bi-calendar"></i> {{ event.event_date.strftime('%A, %d %B %Y') }}{% endif %}
+      {% if event.location %} &middot; <i class="bi bi-geo-alt"></i> {{ event.location }}{% endif %}
+    </div>
+    {% if event.description %}<p>{{ event.description }}</p>{% endif %}
+    <div class="small text-muted">Posted by {{ event.creator.full_name if event.creator else 'a member' }}</div>
+  </div>
+</div>
+
+<h5 class="text-bosco mb-3" id="wall"><i class="bi bi-chat-square-text"></i> The Wall</h5>
+
+{% if current_user.is_authenticated %}
+<form method="post" action="{{ url_for('activities.post_to_wall', event_id=event.id) }}" class="mb-4">
+  <div class="input-group">
+    <input name="body" class="form-control" placeholder="Write something on the wall..." required>
+    <button class="btn btn-primary">Post</button>
+  </div>
+</form>
+{% else %}
+<p class="text-muted"><a href="{{ url_for('auth.login') }}">Log in</a> to write on the wall.</p>
+{% endif %}
+
+{% for post in event.posts %}
+<div class="wall-post">
+  <div class="d-flex justify-content-between">
+    <div class="meta">
+      <strong class="text-dark">{{ post.author.full_name }}</strong>
+      &middot; {{ post.created_at.strftime('%d %b %Y, %H:%M') }}
+    </div>
+    {% if current_user.is_authenticated and (post.member_id == current_user.id or current_user.is_admin) %}
+    <form method="post" action="{{ url_for('activities.delete_post', post_id=post.id) }}">
+      <button class="btn btn-link btn-sm text-danger p-0" title="Delete"><i class="bi bi-trash"></i></button>
+    </form>
+    {% endif %}
+  </div>
+  <div class="mt-1">{{ post.body }}</div>
+</div>
+{% else %}
+<p class="text-muted">No posts yet. Be the first to write something!</p>
+{% endfor %}
+{% endblock %}

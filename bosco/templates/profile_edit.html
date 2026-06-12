@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Edit profile &middot; Bosco 2004{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-body p-4">
+        <h4 class="mb-3 text-bosco">Edit your profile</h4>
+        <form method="post" enctype="multipart/form-data">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Full name</label>
+              <input name="full_name" class="form-control" value="{{ current_user.full_name }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Username / nickname <span class="text-muted small">(display name)</span></label>
+              <input name="username" class="form-control" value="{{ current_user.username or '' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Phone</label>
+              <input name="phone" class="form-control" value="{{ current_user.phone or '' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Profession</label>
+              <input name="profession" class="form-control" value="{{ current_user.profession or '' }}"
+                     placeholder="e.g. Civil Engineer">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Company / Organisation</label>
+              <input name="company" class="form-control" value="{{ current_user.company or '' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Location</label>
+              <input name="location" class="form-control" value="{{ current_user.location or '' }}"
+                     placeholder="City, Country">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Profile picture <span class="text-muted small">(optional)</span></label>
+              <input type="file" name="photo" class="form-control" accept="image/*">
+            </div>
+            <div class="col-12 mb-3">
+              <label class="form-label">About you</label>
+              <textarea name="bio" class="form-control" rows="4">{{ current_user.bio or '' }}</textarea>
+            </div>
+          </div>
+
+          <h6 class="text-bosco mt-2 mb-3"><i class="bi bi-share"></i> Social media <span class="text-muted small fw-normal">(all optional)</span></h6>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="bi bi-facebook"></i> Facebook</label>
+              <input name="facebook" class="form-control" value="{{ current_user.facebook or '' }}" placeholder="profile URL or name">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="bi bi-instagram"></i> Instagram</label>
+              <input name="instagram" class="form-control" value="{{ current_user.instagram or '' }}" placeholder="@handle">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="bi bi-twitter-x"></i> X (Twitter)</label>
+              <input name="x_handle" class="form-control" value="{{ current_user.x_handle or '' }}" placeholder="@handle">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="bi bi-tiktok"></i> TikTok</label>
+              <input name="tiktok" class="form-control" value="{{ current_user.tiktok or '' }}" placeholder="@handle">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="bi bi-linkedin"></i> LinkedIn</label>
+              <input name="linkedin" class="form-control" value="{{ current_user.linkedin or '' }}" placeholder="profile URL">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="bi bi-whatsapp"></i> WhatsApp</label>
+              <input name="whatsapp" class="form-control" value="{{ current_user.whatsapp or '' }}" placeholder="+233...">
+            </div>
+          </div>
+
+          <button class="btn btn-primary">Save profile</button>
+          <a href="{{ url_for('profiles.view', member_id=current_user.id) }}" class="btn btn-link">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

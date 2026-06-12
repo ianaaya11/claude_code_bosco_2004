@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Register &middot; Bosco 2004{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card">
+      <div class="card-body p-4">
+        <h4 class="mb-3 text-bosco">Create your account</h4>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Full name</label>
+            <input name="full_name" class="form-control" value="{{ full_name or '' }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Username / nickname <span class="text-muted small">(your display name)</span></label>
+            <input name="username" class="form-control" value="{{ username or '' }}" placeholder="e.g. Kay04">
+          </div>
+          <p class="small text-muted mb-2">Register with an email <em>or</em> a phone number (or both).</p>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ email or '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phone number</label>
+            <input type="tel" name="phone" class="form-control" value="{{ phone or '' }}" placeholder="+233...">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm password</label>
+            <input type="password" name="confirm" class="form-control" required>
+          </div>
+
+          <div class="form-check mb-2">
+            <input type="checkbox" name="is_executive" id="isExec" class="form-check-input"
+                   {{ 'checked' if is_executive }} onchange="document.getElementById('execCodeWrap').classList.toggle('d-none', !this.checked)">
+            <label class="form-check-label" for="isExec">I am an executive member (grants admin access)</label>
+          </div>
+          <div class="mb-3 {{ '' if is_executive else 'd-none' }}" id="execCodeWrap">
+            <label class="form-label">Executive access code</label>
+            <input name="executive_code" class="form-control" placeholder="Provided to executives">
+            <div class="form-text">Required only for executive members.</div>
+          </div>
+
+          <button class="btn btn-primary w-100">Register</button>
+        </form>
+        <p class="small text-muted mt-3 mb-0">Already a member?
+          <a href="{{ url_for('auth.login') }}">Log in</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

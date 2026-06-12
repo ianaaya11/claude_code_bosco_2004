@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if program else 'New' }} welfare program &middot; Bosco 2004{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-body p-4">
+        <h4 class="mb-3 text-bosco">{{ 'Edit' if program else 'New' }} welfare program</h4>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input name="title" class="form-control" value="{{ program.title if program else '' }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="4" required>{{ program.description if program else '' }}</textarea>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Status</label>
+              <select name="status" class="form-select">
+                {% set s = program.status if program else 'pipeline' %}
+                <option value="active" {{ 'selected' if s == 'active' }}>Active (running now)</option>
+                <option value="pipeline" {{ 'selected' if s == 'pipeline' }}>Pipeline (future)</option>
+                <option value="completed" {{ 'selected' if s == 'completed' }}>Completed</option>
+              </select>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Target amount <span class="text-muted small">(optional)</span></label>
+              <input name="target_amount" type="number" step="0.01" class="form-control"
+                     value="{{ program.target_amount if program and program.target_amount else '' }}">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Start date <span class="text-muted small">(optional)</span></label>
+              <input name="start_date" type="date" class="form-control"
+                     value="{{ program.start_date.isoformat() if program and program.start_date else '' }}">
+            </div>
+          </div>
+          <button class="btn btn-primary">Save</button>
+          <a href="{{ url_for('welfare.index') }}" class="btn btn-link">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

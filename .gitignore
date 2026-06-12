@@ -1,0 +1,25 @@
+# Secrets — NEVER commit
+.env
+credentials.json
+token.json
+
+# Disposable intermediates (keep the dir, not its contents)
+.tmp/*
+!.tmp/.gitkeep
+
+# Local datasets — keep the dir, not its contents (may hold PII/secrets)
+data/*
+!data/.gitkeep
+
+# Uploaded member photos (keep the dir, not its contents)
+bosco/static/uploads/*
+!bosco/static/uploads/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

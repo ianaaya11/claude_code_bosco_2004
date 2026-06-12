@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}News Feed &middot; Bosco 2004{% endblock %}
+{% block body_class %}feed-split {{ 'feed-day' if is_day else 'feed-night' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-end">
+  <div class="col-lg-5 col-md-7">
+    <div class="feed-head">
+      <h3 class="text-bosco mb-1">News Feed</h3>
+      <p class="text-muted mb-0">What the Class of 2004 is up to &mdash; updates and words of inspiration.
+        Create posts from your own profile. You can delete only your own posts (admins can delete any).</p>
+    </div>
+
+    <!-- Feed (read-only) -->
+    {% for post in posts %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-2">
+          <a href="{{ url_for('profiles.view', member_id=post.author.id) }}" class="text-decoration-none d-flex align-items-center">
+            {% if post.author.photo_filename %}
+            <img src="{{ url_for('static', filename='uploads/' ~ post.author.photo_filename) }}" class="avatar-sm me-2" style="width:42px;height:42px;" alt="{{ post.author.display_name }}">
+            {% else %}
+            <span class="avatar-sm avatar-initials me-2" style="width:42px;height:42px;">{{ post.author.initials }}</span>
+            {% endif %}
+            <div>
+              <div class="fw-semibold text-dark">{{ post.author.display_name }}</div>
+              <div class="small text-muted">{{ post.created_at.strftime('%d %b %Y, %H:%M') }}</div>
+            </div>
+          </a>
+          {# Delete is available only to the post's author or an admin. #}
+          {% if post.member_id == current_user.id or current_user.is_admin %}
+          <form method="post" action="{{ url_for('profiles.delete_post', post_id=post.id) }}" class="ms-auto">
+            <input type="hidden" name="next" value="feed">
+            <button class="btn btn-link btn-sm text-danger p-0" title="Delete post"><i class="bi bi-trash"></i></button>
+          </form>
+          {% endif %}
+        </div>
+        <div class="feed-body">{{ post.body }}</div>
+      </div>
+    </div>
+    {% else %}
+    <div class="card"><div class="card-body text-center text-muted py-5">
+      <i class="bi bi-chat-square-text fs-1 d-block mb-2"></i>
+      No posts yet. Be the first to share something!
+    </div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

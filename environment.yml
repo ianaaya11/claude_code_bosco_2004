@@ -1,0 +1,22 @@
+name: wat
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - anthropic
+      - google-api-python-client
+      - google-auth
+      - google-auth-oauthlib
+      - google-auth-httplib2
+      - python-dotenv
+      - requests
+      # Bosco 2004 web app
+      - flask
+      - flask-sqlalchemy
+      - flask-login
+      - flask-wtf
+      - psycopg2-binary
+      - pillow
+      - email-validator

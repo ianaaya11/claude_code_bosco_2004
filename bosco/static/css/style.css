@@ -1,0 +1,297 @@
+:root {
+  --bosco-primary: #0d3b66;     /* navy */
+  --bosco-accent: #e8852f;      /* warm terracotta-gold */
+  --bosco-gold: #d6a017;        /* kente gold */
+  --bosco-warm: #9c2a2a;        /* kente maroon */
+  --bosco-light: #faf6f0;       /* warm cream */
+  /* Warm gradient used on nav / footer / accents */
+  --bosco-warmgrad: linear-gradient(90deg, #0d3b66 0%, #5b2a4e 55%, #9c2a2a 100%);
+  /* Off-white -> dark burgundy gradient for nav + footer */
+  --bosco-burgundygrad: linear-gradient(90deg, #f5efe6 0%, #8a2233 50%, #4a121f 100%);
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 100% 0%, rgba(232,133,47,0.07), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(156,42,42,0.06), transparent 55%),
+    var(--bosco-light);
+  color: #2a2320;
+}
+
+/* Navbar: off-white -> dark burgundy gradient */
+.bosco-navbar {
+  background: var(--bosco-burgundygrad);
+  box-shadow: 0 2px 12px rgba(74,18,31,.22);
+}
+
+/* Navbar font: light grey */
+.navbar-brand { color: #d6d8db; }
+.navbar-brand.brand-disabled {
+  pointer-events: none;
+  cursor: default;
+  opacity: .65;
+}
+.bosco-footer { background: var(--bosco-burgundygrad); color: #f7ece3; }
+
+/* Nav links: pill shape + smooth transitions */
+.bosco-navbar .navbar-nav .nav-link {
+  border-radius: 2rem; padding-left: .9rem; padding-right: .9rem;
+  transition: background .15s ease, color .15s ease;
+}
+/* All nav links: light grey */
+.bosco-navbar .navbar-nav .nav-link { color: #d6d8db; }
+.bosco-navbar .navbar-nav .nav-link:hover {
+  color: #fff; background: rgba(255,255,255,.15);
+}
+/* Active page: warm gold pill stands out on either side */
+.bosco-navbar .navbar-nav .nav-link.active {
+  background: var(--bosco-accent);
+  color: #2a2320 !important;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(232,133,47,.45);
+}
+
+a { color: var(--bosco-warm); }
+.btn-primary {
+  background: var(--bosco-primary);
+  border-color: var(--bosco-primary);
+}
+.btn-primary:hover { background: #0a2f52; border-color: #0a2f52; }
+.btn-accent {
+  background: linear-gradient(135deg, var(--bosco-accent), var(--bosco-gold));
+  border: none; color: #2a2320; font-weight: 600;
+}
+.btn-accent:hover { filter: brightness(1.05); color: #2a2320; }
+.text-bosco { color: var(--bosco-primary) !important; }
+
+.hero {
+  background: linear-gradient(135deg, #0d3b66 0%, #5b2a4e 60%, #9c2a2a 100%);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+}
+
+.card { border: none; border-radius: 0.9rem; box-shadow: 0 2px 10px rgba(13,59,102,.07); }
+.card-header { background: transparent; border-bottom: 1px solid #eef1f5; font-weight: 600; }
+
+.avatar-sm {
+  width: 32px; height: 32px; border-radius: 50%;
+  object-fit: cover; display: inline-flex;
+  align-items: center; justify-content: center;
+}
+.avatar-initials { background: var(--bosco-accent); color: #1f2933; font-weight: 700; font-size: .8rem; }
+
+.avatar-lg {
+  width: 120px; height: 120px; border-radius: 50%;
+  object-fit: cover; display: inline-flex;
+  align-items: center; justify-content: center;
+  background: var(--bosco-accent); color: #1f2933; font-weight: 700; font-size: 2.5rem;
+}
+
+.badge-status { font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; }
+
+.wall-post {
+  background: #fff; border-radius: .75rem; padding: .85rem 1rem;
+  box-shadow: 0 1px 5px rgba(13,59,102,.06); margin-bottom: .75rem;
+}
+.wall-post .meta { font-size: .8rem; color: #6b7785; }
+
+.stat-card { text-align: center; padding: 1.5rem 1rem; }
+.stat-card .num { font-size: 2rem; font-weight: 700; color: var(--bosco-primary); }
+
+/* Home page: Northern-Ghana Kente cloth background fading left -> right into bg */
+body.home-bg {
+  background-color: var(--bosco-light);
+  background-image:
+    linear-gradient(to right,
+      rgba(245,247,250,0) 0%,
+      rgba(245,247,250,0.40) 38%,
+      rgba(245,247,250,0.82) 60%,
+      var(--bosco-light) 78%),
+    url('../img/northen_kente.jpg');
+  background-repeat: no-repeat, no-repeat;
+  background-position: left top, left center;
+  background-size: 100% 100%, auto 100vh;
+  background-attachment: fixed, fixed;
+}
+
+/* Home hero: big bold centered title */
+.home-hero { padding: 3.5rem 1rem 1rem; }
+.bosco-title {
+  font-weight: 900;
+  font-size: clamp(3rem, 12vw, 7rem);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0;
+  /* Warm gradient text: maroon -> terracotta -> gold */
+  background: linear-gradient(95deg, #9c2a2a 0%, #e8852f 45%, #d6a017 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: 0 2px 6px rgba(156,42,42,.12);
+}
+
+/* Disappearing sliding member showcase */
+.showcase {
+  overflow: hidden;
+  position: relative;
+  /* Fade items out toward the left edge as they slide away. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.showcase-track {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  animation: showcase-slide 40s linear infinite;
+}
+.showcase:hover .showcase-track { animation-play-state: paused; }
+.showcase-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 110px;
+  flex: 0 0 auto;
+  color: var(--bosco-primary);
+}
+.showcase-photo {
+  width: 90px; height: 90px; border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 12px rgba(13,59,102,.15);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.showcase-initials {
+  background: var(--bosco-accent); color: #1f2933;
+  font-weight: 800; font-size: 1.6rem;
+}
+.showcase-name {
+  margin-top: .5rem; font-size: .85rem; font-weight: 600;
+  text-align: center; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 110px;
+}
+@keyframes showcase-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }  /* list is duplicated for a seamless loop */
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-track { animation: none; }
+}
+
+/* ===== Members page: dark crossfade theme ===== */
+body.theme-dark { background: #0b1622; }
+
+.members-dark {
+  color: #e7edf5;
+  /* Crossfade the whole page in on load */
+  animation: crossfade-in 0.9s ease both;
+}
+.members-dark h3 { color: #fff; font-weight: 700; }
+.text-light-muted { color: #8ea0b5 !important; }
+
+@keyframes crossfade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Search bar */
+.member-search { position: relative; max-width: 520px; }
+.member-search i {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: #8ea0b5;
+}
+.member-search .form-control {
+  background: #16263a; border: 1px solid #25384f;
+  color: #e7edf5; padding-left: 2.4rem; border-radius: 2rem; height: 46px;
+}
+.member-search .form-control::placeholder { color: #6f819a; }
+.member-search .form-control:focus {
+  background: #16263a; color: #fff;
+  border-color: var(--bosco-accent);
+  box-shadow: 0 0 0 .2rem rgba(244,162,97,.2);
+}
+
+/* Member tile + 2in x 2in photo */
+.member-tile {
+  background: #13202f;
+  border: 1px solid #1e2f43;
+  border-radius: .9rem;
+  padding: 1rem;
+  text-align: center;
+  height: 100%;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .5s ease;
+  /* Each tile crossfades in */
+  animation: crossfade-in .8s ease both;
+}
+.member-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.45);
+  border-color: var(--bosco-accent);
+}
+.member-photo {
+  width: 2in; height: 2in;            /* exactly two inches by two inches */
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: .6rem;
+  margin: 0 auto .75rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #25384f;
+}
+.member-placeholder {
+  background: repeating-linear-gradient(45deg, #1a2a3d, #1a2a3d 10px, #16243500 10px, #162435 20px);
+  background-color: #1a2a3d;
+  color: #7e90a8;
+  font-size: .85rem; font-style: italic;
+  text-transform: lowercase;
+}
+.member-name { color: #fff; font-weight: 600; font-size: .95rem; }
+.member-prof { color: #8ea0b5; font-size: .8rem; margin-top: .15rem; }
+
+/* Removed members section (dark members page) */
+.removed-item {
+  background: #2a1620;
+  border: 1px solid #5a2433;
+  border-radius: .6rem;
+  padding: .75rem 1rem;
+  margin-bottom: .6rem;
+  color: #f0d9df;
+}
+.removed-item .fw-semibold { color: #fff; }
+
+/* Social links on profile */
+.social-links { display: flex; gap: .6rem; flex-wrap: wrap; }
+.social-link {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--bosco-primary); color: #fff; font-size: 1.1rem;
+  transition: transform .15s ease, background .15s ease;
+}
+.social-link:hover { background: var(--bosco-accent); color: #1f2933; transform: translateY(-2px); }
+
+/* ===== News Feed: full Kente cloth, centered & fit proportionally ===== */
+body.feed-split {
+  --feed-base: #f7f3ec;                 /* set by .feed-day / .feed-night below */
+  background-color: var(--feed-base);
+  background-image: url('../img/kente_3.jpg');
+  background-repeat: no-repeat;
+  background-position: left center;      /* aligned to the left */
+  background-size: contain;             /* whole image, proportional, fits height */
+  background-attachment: fixed;
+}
+/* Base/backdrop colour by time of day */
+body.feed-day   { --feed-base: #f7f3ec; }   /* warm light (6am–6pm) */
+body.feed-night { --feed-base: #0e1622; }   /* deep dark (6pm–6am) */
+
+/* Readable translucent panel so the heading stays legible over the cloth */
+.feed-head {
+  background: rgba(0, 0, 0, .55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border-radius: .8rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.feed-head h3 { color: #fff !important; }
+.feed-head .text-muted { color: #e3e7ec !important; }
