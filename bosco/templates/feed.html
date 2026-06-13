@@ -27,7 +27,7 @@
             </div>
           </a>
           {# Delete is available only to the post's author or an admin. #}
-          {% if post.member_id == current_user.id or current_user.is_admin %}
+          {% if current_user.is_authenticated and (post.member_id == current_user.id or current_user.is_admin) %}
           <form method="post" action="{{ url_for('profiles.delete_post', post_id=post.id) }}" class="ms-auto">
             <input type="hidden" name="next" value="feed">
             <button class="btn btn-link btn-sm text-danger p-0" title="Delete post"><i class="bi bi-trash"></i></button>

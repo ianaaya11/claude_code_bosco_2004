@@ -29,8 +29,8 @@
         <ul class="navbar-nav me-auto">
           <li class="nav-item"><a class="nav-link {% if bp == 'welfare' %}active{% endif %}" href="{{ url_for('welfare.index') }}">Welfare</a></li>
           <li class="nav-item"><a class="nav-link {% if bp == 'activities' %}active{% endif %}" href="{{ url_for('activities.index') }}">Activities</a></li>
-          {% if current_user.is_authenticated %}
           <li class="nav-item"><a class="nav-link {% if ep == 'main.feed' %}active{% endif %}" href="{{ url_for('main.feed') }}">News Feed</a></li>
+          {% if current_user.is_authenticated %}
           <li class="nav-item"><a class="nav-link {% if ep == 'main.members' or bp == 'profiles' %}active{% endif %}" href="{{ url_for('main.members') }}">Members</a></li>
           <li class="nav-item"><a class="nav-link {% if bp == 'payments' %}active{% endif %}" href="{{ url_for('payments.index') }}">Payments</a></li>
           {% endif %}

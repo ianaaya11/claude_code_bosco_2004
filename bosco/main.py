@@ -59,8 +59,7 @@ def members():
 
 
 @main_bp.route("/feed")
-@login_required
-def feed():
+def feed():  # public — accessible without registration/login
     # All members' posts, newest first, excluding removed members.
     posts = (
         MemberPost.query.join(Member, MemberPost.member_id == Member.id)
