@@ -24,6 +24,9 @@ def index():
 @activities_bp.route("/new", methods=["GET", "POST"])
 @login_required
 def new():
+    # Only admins may add new activities; members have read-only access.
+    if not current_user.is_admin:
+        abort(403)
     if request.method == "POST":
         title = request.form.get("title", "").strip()
         if not title:
